@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiénes Somos - Fein Pure</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #faf6f8;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- BARRA DE NAVEGACIÓN --- */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #d47a96;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .btn-nav {
+            text-decoration: none;
+            color: #ffffff;
+            background-color: #d47a96;
+            padding: 0.6rem 1.4rem;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            display: inline-block;
+        }
+
+        .btn-nav:hover {
+            background-color: #b85d79;
+            transform: translateY(-2px);
+        }
+
+        /* --- CONTENIDO PRINCIPAL --- */
+        main {
+            flex: 1;
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .about-hero {
+            text-align: center;
+            padding: 3rem 1rem;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            margin-bottom: 2.5rem;
+        }
+
+        .about-hero h1 {
+            color: #d47a96;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-hero p {
+            font-size: 1.15rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            border-top: 4px solid #d47a96;
+        }
+
+        .card h2 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .card p {
+            color: #555;
+            font-size: 0.98rem;
+        }
+
+        .values-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .values-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+
+        .values-list li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: #d47a96;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #2b2b2b;
+            color: #ffffff;
+            text-align: center;
+            padding: 2rem;
+            margin-top: auto;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            color: #bbb;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA DE NAVEGACIÓN (Solo botón a Inicio) -->
+    <header>
+        <nav>
+            <div class="logo">Fein Pure</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="btn-nav">← Volver a Inicio</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL: QUIÉNES SOMOS -->
+    <main>
+        <section class="about-hero">
+            <h1>Quiénes Somos</h1>
+            <p>Tu espacio de confianza para resaltar tu belleza auténtica, pura y elegante.</p>
+        </section>
+
+        <section class="section-grid">
+            <div class="card">
+                <h2>Nuestra Propuesta</h2>
+                <p>
+                    En <strong>Fein Pure</strong> nos especializamos en acercarte lo mejor de la cosmética de alta gama. Nos enfocamos en ofrecer un catálogo exclusivo de productos para el cuidado de la piel con propiedades hidratantes y calmantes, garantizando fórmulas originales y tendencias internacionales.
+                </p>
+            </div>
+
+            <div class="card">
+                <h2>Nuestra Misión</h2>
+                <p>
+                    Brindarte una experiencia de compra elegante, rápida y completamente segura. Creemos que el cuidado personal debe ser accesible y placentero, por lo que seleccionamos minuciosamente cada artículo para adaptarnos a las necesidades reales de tu piel.
+                </p>
+            </div>
+        </section>
+
+        <section class="card" style="margin-bottom: 2.5rem;">
+            <h2>¿Por qué elegir Fein Pure?</h2>
+            <ul class="values-list">
+                <li><strong>Calidad Garantizada:</strong> Productos 100% originales de marcas reconocidas mundialmente.</li>
+                <li><strong>Cuidado Especializado:</strong> Opciones enfocadas en la hidratación, protección y bienestar cutáneo.</li>
+                <li><strong>Atención Exclusiva:</strong> Un servicio diseñado para hacer tu rutina de belleza sencilla y satisfactoria.</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Fein Pure. Todos los derechos reservados. Cuidado y elegancia para tu piel.</p>
+    </footer>
+
+</body>
+</html>

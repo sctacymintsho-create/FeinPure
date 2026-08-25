@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Fein Pure - Tienda de Cosméticos y Belleza</title>
+	<!-- Importación de Google Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+	
+	<style>
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		html {
+			scroll-behavior: smooth;
+		}
+
+		body {
+			background-color: #faf5f6;
+			color: #4a4a4a;
+			line-height: 1.6;
+			font-family: 'Montserrat', sans-serif;
+		}
+
+		h1, h2, h3, .logo-text {
+			font-family: 'Playfair Display', serif;
+			letter-spacing: 0.5px;
+		}
+
+		header {
+			background-color: #ffffff;
+			border-bottom: 1px solid #f0e1e5;
+			padding: 15px 5%;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			position: sticky;
+			top: 0;
+			z-index: 100;
+		}
+
+		.logo img {
+			height: 50px;
+			object-fit: contain;
+		}
+
+		nav a {
+			margin: 0 15px;
+			font-weight: 500;
+			color: #6d5b60;
+			text-decoration: none;
+			transition: color 0.3s ease;
+		}
+
+		nav a:hover {
+			color: #b86b7a;
+		}
+
+		.header-right {
+			display: flex;
+			align-items: center;
+			gap: 15px;
+		}
+
+		/* BARRA DE BÚSQUEDA Y MENÚ DESPLEGABLE CON MINIATURAS */
+		.search-bar {
+			position: relative;
+		}
+
+		.search-bar input {
+			padding: 8px 18px;
+			border: 1px solid #e0c8ce;
+			border-radius: 20px;
+			outline: none;
+			background-color: #fffafb;
+			font-family: 'Montserrat', sans-serif;
+			font-size: 0.85rem;
+			width: 220px;
+			transition: all 0.3s ease;
+		}
+
+		.search-bar input:focus {
+			border-color: #b86b7a;
+			box-shadow: 0 0 5px rgba(184, 107, 122, 0.3);
+			width: 260px;
+		}
+
+		.search-results-dropdown {
+			position: absolute;
+			top: 110%;
+			left: 0;
+			right: 0;
+			background: #ffffff;
+			border: 1px solid #f0e1e5;
+			border-radius: 12px;
+			box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+			max-height: 320px;
+			overflow-y: auto;
+			z-index: 200;
+			display: none;
+		}
+
+		.search-results-dropdown.active {
+			display: block;
+		}
+
+		.search-result-item {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			padding: 10px 12px;
+			border-bottom: 1px solid #faecef;
+			cursor: pointer;
+			transition: background-color 0.2s ease;
+		}
+
+		.search-result-item:last-child {
+			border-bottom: none;
+		}
+
+		.search-result-item:hover {
+			background-color: #fffafb;
+		}
+
+		.search-result-item img {
+			width: 36px;
+			height: 36px;
+			object-fit: contain;
+			border-radius: 6px;
+			border: 1px solid #f0e1e5;
+			background-color: #ffffff;
+		}
+
+		.search-result-info {
+			flex-grow: 1;
+		}
+
+		.search-result-info h5 {
+			font-size: 0.85rem;
+			color: #4a2830;
+			font-weight: 600;
+		}
+
+		.search-result-info span {
+			font-size: 0.75rem;
+			color: #b86b7a;
+			font-weight: 500;
+		}
+
+		.no-search-results {
+			padding: 15px;
+			text-align: center;
+			font-size: 0.82rem;
+			color: #8c6b73;
+		}
+
+		/* Botón del Carrito en Header */
+		.cart-btn-header {
+			background-color: #b86b7a;
+			color: #ffffff;
+			border: none;
+			padding: 8px 16px;
+			border-radius: 20px;
+			cursor: pointer;
+			font-family: 'Montserrat', sans-serif;
+			font-weight: 600;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			transition: background-color 0.3s ease;
+		}
+
+		.cart-btn-header:hover {
+			background-color: #a05665;
+		}
+
+		.cart-count {
+			background-color: #ffffff;
+			color: #b86b7a;
+			border-radius: 50%;
+			padding: 2px 7px;
+			font-size: 0.75rem;
+		}
+
+		.hero {
+			background-color: #f7e8ec;
+			text-align: center;
+			padding: 50px 20px 60px 20px;
+		}
+
+		.hero h1 {
+			font-size: 2.8rem;
+			color: #4a2830;
+			margin-bottom: 15px;
+			font-weight: 600;
+		}
+
+		.hero p {
+			max-width: 800px;
+			margin: 0 auto 30px auto;
+			color: #7a5861;
+			font-size: 1.05rem;
+			font-weight: 300;
+		}
+
+		.hero-banner-container {
+			max-width: 900px;
+			margin: 0 auto;
+		}
+
+		.section-title {
+			text-align: center;
+			margin: 50px 0 30px 0;
+			font-size: 2.2rem;
+			color: #4a2830;
+			font-weight: 600;
+		}
+
+		/* SECCIÓN NOSOTROS */
+		.about-section {
+			max-width: 1000px;
+			margin: 60px auto;
+			padding: 40px 30px;
+			background-color: #ffffff;
+			border-radius: 20px;
+			border: 1px solid #f0e1e5;
+			box-shadow: 0 5px 20px rgba(184, 107, 122, 0.08);
+			text-align: center;
+		}
+
+		.about-section h2 {
+			font-size: 2.5rem;
+			color: #4a2830;
+			margin-bottom: 20px;
+		}
+
+		.about-quote {
+			font-family: 'Playfair Display', serif;
+			font-style: italic;
+			font-size: 1.25rem;
+			color: #b86b7a;
+			line-height: 1.8;
+			max-width: 850px;
+			margin: 0 auto 20px auto;
+		}
+
+		.about-text {
+			font-family: 'Playfair Display', serif;
+			font-size: 1.05rem;
+			color: #6e565c;
+			line-height: 1.9;
+			max-width: 850px;
+			margin: 0 auto;
+		}
+
+		/* GRID DE PRODUCTOS */
+		.product-grid {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 20px;
+			padding: 0 5% 30px 5%;
+			max-width: 1400px;
+			margin: 0 auto;
+		}
+
+		@media (max-width: 1100px) {
+			.product-grid {
+				grid-template-columns: repeat(2, 1fr);
+			}
+		}
+
+		@media (max-width: 600px) {
+			.product-grid {
+				grid-template-columns: repeat(1, 1fr);
+			}
+		}
+
+		.product-card {
+			background: #ffffff;
+			border-radius: 12px;
+			padding: 18px;
+			text-align: center;
+			box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+			border: 1px solid #f0e1e5;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			transition: transform 0.2s ease, opacity 0.3s ease;
+		}
+
+		.product-card:hover {
+			transform: translateY(-3px);
+		}
+
+		.no-results-msg {
+			grid-column: 1 / -1;
+			text-align: center;
+			padding: 40px 20px;
+			color: #b86b7a;
+			font-size: 1.1rem;
+			display: none;
+		}
+
+		.card-carousel {
+			position: relative;
+			width: 100%;
+			height: 220px;
+			margin-bottom: 12px;
+			overflow: hidden;
+			border-radius: 8px;
+			touch-action: pan-y;
+			user-select: none;
+			-webkit-user-select: none;
+		}
+
+		.carousel-img {
+			width: 100%;
+			height: 100%;
+			object-fit: contain;
+			display: none;
+			cursor: pointer;
+			pointer-events: auto;
+		}
+
+		.carousel-img.active {
+			display: block;
+		}
+
+		.carousel-btn {
+			position: absolute;
+			top: 50%;
+			transform: translateY(-50%);
+			background: rgba(255, 255, 255, 0.8);
+			border: none;
+			color: #4a2830;
+			font-size: 1.2rem;
+			width: 28px;
+			height: 28px;
+			border-radius: 50%;
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+			transition: background 0.2s;
+			z-index: 2;
+		}
+
+		.carousel-btn:hover {
+			background: #ffffff;
+			color: #b86b7a;
+		}
+
+		.carousel-btn.prev { left: 5px; }
+		.carousel-btn.next { right: 5px; }
+
+		.carousel-counter {
+			position: absolute;
+			bottom: 5px;
+			right: 8px;
+			background: rgba(74, 40, 48, 0.65);
+			color: #ffffff;
+			font-size: 0.72rem;
+			padding: 2px 7px;
+			border-radius: 10px;
+			font-weight: 500;
+			z-index: 2;
+		}
+
+		.product-card h3 {
+			font-size: 1.15rem;
+			color: #4a2830;
+			margin-bottom: 8px;
+			font-weight: 600;
+			cursor: pointer;
+		}
+
+		.product-card p {
+			font-size: 0.82rem;
+			color: #6e565c;
+			margin-bottom: 10px;
+			flex-grow: 1;
+			font-weight: 300;
+		}
+
+		.product-price {
+			font-size: 1.1rem;
+			font-weight: 600;
+			color: #b86b7a;
+			margin-bottom: 10px;
+		}
+
+		.product-card select {
+			padding: 8px 10px;
+			border-radius: 8px;
+			border: 1px solid #d8b8bf;
+			width: 100%;
+			background-color: #fffbfb;
+			color: #4a2830;
+			outline: none;
+			margin-top: 5px;
+			margin-bottom: 12px;
+			font-family: 'Montserrat', sans-serif;
+			font-size: 0.82rem;
+		}
+
+		.btn-add-cart {
+			width: 100%;
+			background-color: #b86b7a;
+			color: #ffffff;
+			border: none;
+			padding: 6px 6px 6px 16px;
+			border-radius: 30px;
+			font-family: 'Montserrat', sans-serif;
+			font-size: 0.85rem;
+			font-weight: 600;
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			transition: background-color 0.3s ease, transform 0.1s ease;
+			box-shadow: 0 3px 10px rgba(184, 107, 122, 0.25);
+		}
+
+		.cart-icon-wrapper {
+			background-color: #ffffff;
+			width: 30px;
+			height: 30px;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+		}
+
+		.cart-icon-wrapper svg {
+			width: 16px;
+			height: 16px;
+			fill: #b86b7a;
+		}
+
+		.btn-add-cart:hover {
+			background-color: #a05665;
+		}
+
+		.color-shades {
+			display: flex;
+			justify-content: center;
+			gap: 8px;
+			margin-bottom: 10px;
+		}
+
+		.shade-circle {
+			width: 20px;
+			height: 20px;
+			border-radius: 50%;
+			border: 2px solid #ffffff;
+			box-shadow: 0 0 3px rgba(0,0,0,0.3);
+			cursor: pointer;
+			transition: transform 0.2s;
+		}
+
+		.shade-circle:hover {
+			transform: scale(1.2);
+		}
+
+		/* BANNER PROMOCIONAL SECUNDARIO */
+		.promo-banner {
+			max-width: 1100px;
+			margin: 50px auto;
+			padding: 0 20px;
+		}
+
+		.promo-banner-card {
+			position: relative;
+			width: 100%;
+			height: 350px;
+			border-radius: 15px;
+			overflow: hidden;
+			box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+			border: 1px solid #f0e1e5;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+
+		.promo-banner-img {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			z-index: 1;
+		}
+
+		.promo-banner-card::after {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: rgba(255, 255, 255, 0.45); 
+			z-index: 2;
+		}
+
+		.promo-banner-content {
+			position: relative;
+			z-index: 3;
+			text-align: center;
+			padding: 20px;
+		}
+
+		.promo-banner-content h2 {
+			color: #b86b7a;
+			font-size: 3rem;
+			font-weight: 700;
+			margin-bottom: 15px;
+			text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+		}
+
+		.promo-btn {
+			display: inline-block;
+			background-color: #b86b7a;
+			color: #ffffff;
+			padding: 12px 35px;
+			border-radius: 25px;
+			font-weight: 600;
+			text-decoration: none;
+			letter-spacing: 0.5px;
+			transition: background-color 0.3s ease, transform 0.2s ease;
+			box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+			cursor: pointer;
+			border: none;
+		}
+
+		.promo-btn:hover {
+			background-color: #a05665;
+			transform: translateY(-2px);
+		}
+
+		/* APP STORES CONTAINER */
+		.app-stores-container {
+			margin-top: 30px;
+			padding-top: 20px;
+			border-top: 1px solid rgba(255, 255, 255, 0.15);
+		}
+
+		.app-stores-title {
+			font-size: 0.95rem;
+			margin-bottom: 12px;
+			font-weight: 500;
+		}
+
+		.app-buttons-group {
+			display: flex;
+			justify-content: center;
+			gap: 15px;
+			flex-wrap: wrap;
+		}
+
+		.app-badge-btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			background-color: #2b181d;
+			color: #ffffff;
+			padding: 8px 16px;
+			border-radius: 10px;
+			text-decoration: none;
+			border: 1px solid #6d5b60;
+			transition: background-color 0.3s ease, transform 0.2s ease;
+		}
+
+		.app-badge-btn:hover {
+			background-color: #4a2830;
+			transform: translateY(-2px);
+		}
+
+		.app-badge-btn svg {
+			width: 24px;
+			height: 24px;
+			fill: #ffffff;
+		}
+
+		.app-badge-text {
+			text-align: left;
+			line-height: 1.2;
+		}
+
+		.app-badge-text span {
+			display: block;
+			font-size: 0.65rem;
+			text-transform: uppercase;
+			color: #f0c2cb;
+		}
+
+		.app-badge-text strong {
+			font-size: 0.9rem;
+			font-weight: 600;
+		}
+
+		/* PANEL DESPLEGABLE DEL CARRITO */
+		.cart-drawer {
+			position: fixed;
+			top: 0;
+			right: -400px;
+			width: 380px;
+			height: 100%;
+			background-color: #ffffff;
+			box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+			z-index: 1000;
+			transition: right 0.3s ease;
+			display: flex;
+			flex-direction: column;
+		}
+
+		.cart-drawer.open {
+			right: 0;
+		}
+
+		.cart-header {
+			padding: 20px;
+			border-bottom: 1px solid #f0e1e5;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			background-color: #fffafb;
+		}
+
+		.close-cart {
+			background: none;
+			border: none;
+			font-size: 1.5rem;
+			cursor: pointer;
+			color: #4a2830;
+		}
+
+		.cart-items {
+			flex-grow: 1;
+			overflow-y: auto;
+			padding: 20px;
+		}
+
+		.cart-item {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 15px;
+			padding-bottom: 15px;
+			border-bottom: 1px solid #faecef;
+		}
+
+		.cart-item-info h4 {
+			font-size: 0.95rem;
+			color: #4a2830;
+		}
+
+		.cart-item-info p {
+			font-size: 0.85rem;
+			color: #b86b7a;
+			font-weight: 600;
+		}
+
+		.remove-btn {
+			background: none;
+			border: none;
+			color: #d9534f;
+			cursor: pointer;
+			font-size: 0.8rem;
+		}
+
+		.cart-footer {
+			padding: 20px;
+			border-top: 1px solid #f0e1e5;
+			background-color: #fffafb;
+		}
+
+		.cart-total {
+			display: flex;
+			justify-content: space-between;
+			font-size: 1.1rem;
+			font-weight: 600;
+			margin-bottom: 15px;
+			color: #4a2830;
+		}
+
+		.checkout-btn {
+			width: 100%;
+			background-color: #b86b7a;
+			color: #ffffff;
+			border: none;
+			padding: 12px;
+			border-radius: 25px;
+			font-weight: 600;
+			cursor: pointer;
+			transition: background-color 0.3s ease;
+		}
+
+		.checkout-btn:hover {
+			background-color: #a05665;
+		}
+
+		/* MODALES GENERALES */
+		.modal-overlay {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: rgba(0,0,0,0.5);
+			z-index: 1001;
+			display: none;
+			justify-content: center;
+			align-items: center;
+		}
+
+		.modal-overlay.active {
+			display: flex;
+		}
+
+		.modal-content {
+			background: #ffffff;
+			padding: 30px;
+			border-radius: 20px;
+			max-width: 420px;
+			width: 90%;
+			position: relative;
+			text-align: center;
+			box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+		}
+
+		.close-modal {
+			position: absolute;
+			top: 15px;
+			right: 20px;
+			font-size: 1.5rem;
+			background: none;
+			border: none;
+			cursor: pointer;
+			color: #4a2830;
+		}
+
+		.modal-content img {
+			width: 100%;
+			height: 250px;
+			object-fit: contain;
+			border-radius: 10px;
+			margin-bottom: 20px;
+		}
+
+		.modal-content h3 {
+			font-size: 1.5rem;
+			color: #4a2830;
+			margin-bottom: 10px;
+		}
+
+		.modal-content .modal-price-text {
+			font-size: 1.4rem;
+			color: #b86b7a;
+			font-weight: 600;
+			margin-bottom: 15px;
+		}
+
+		.modal-content p.modal-desc-text {
+			font-size: 0.92rem;
+			color: #6e565c;
+			line-height: 1.5;
+		}
+
+		/* MODAL DE MÉTODOS DE PAGO - COMPACTO Y LIMPIO */
+		.payment-modal-content {
+			max-width: 440px;
+			text-align: left;
+		}
+
+		.payment-modal-content h3 {
+			text-align: center;
+			font-size: 1.6rem;
+			color: #4a2830;
+			margin-bottom: 5px;
+		}
+
+		.payment-subtitle {
+			text-align: center;
+			font-size: 0.88rem;
+			color: #6e565c;
+			margin-bottom: 18px;
+		}
+
+		.payment-options {
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+			margin-bottom: 20px;
+		}
+
+		.payment-option-card {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			border: 1px solid #f0e1e5;
+			border-radius: 10px;
+			padding: 10px 14px;
+			height: auto; /* Mantiene la barra delgada */
+			cursor: pointer;
+			transition: all 0.2s ease;
+			background-color: #fffcfc;
+		}
+
+		.payment-option-card:hover, .payment-option-card.selected {
+			border-color: #b86b7a;
+			background-color: #fffafb;
+			box-shadow: 0 2px 8px rgba(184, 107, 122, 0.12);
+		}
+
+		.payment-card-left {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.payment-card-left input[type="radio"] {
+			accent-color: #b86b7a;
+			cursor: pointer;
+		}
+
+		.payment-text {
+			font-size: 0.9rem;
+			font-weight: 500;
+			color: #4a2830;
+		}
+
+		.payment-icon-svg {
+			width: 22px;
+			height: 22px;
+			fill: #b86b7a;
+		}
+
+		.payment-summary {
+			background-color: #faf5f6;
+			padding: 12px 16px;
+			border-radius: 10px;
+			margin-bottom: 18px;
+			display: flex;
+			justify-content: space-between;
+			font-weight: 600;
+			color: #4a2830;
+			font-size: 0.95rem;
+		}
+
+		.btn-process-pay {
+			width: 100%;
+			background-color: #b86b7a;
+			color: #ffffff;
+			border: none;
+			padding: 12px;
+			border-radius: 25px;
+			font-weight: 600;
+			font-size: 0.95rem;
+			cursor: pointer;
+			transition: background-color 0.3s ease;
+		}
+
+		.btn-process-pay:hover {
+			background-color: #a05665;
+		}
+
+		/* MODAL ESPECIAL DE CUMPLEAÑOS */
+		.bday-modal-content {
+			max-width: 800px;
+			width: 92%;
+			max-height: 90vh;
+			overflow-y: auto;
+			padding: 30px 25px;
+			border: 2px solid #f0c2cb;
+			background-color: #fffcfc;
+		}
+
+		.bday-header {
+			text-align: center;
+			margin-bottom: 25px;
+		}
+
+		.bday-header h2 {
+			font-size: 2.2rem;
+			color: #b86b7a;
+			margin-bottom: 8px;
+		}
+
+		.bday-header p {
+			color: #6e565c;
+			font-size: 1rem;
+		}
+
+		.bday-grid {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 15px;
+			margin-bottom: 30px;
+		}
+
+		@media (max-width: 768px) {
+			.bday-grid {
+				grid-template-columns: repeat(1, 1fr);
+			}
+		}
+
+		.bday-card {
+			background: #ffffff;
+			border: 1px solid #f0e1e5;
+			border-radius: 10px;
+			padding: 15px;
+			text-align: center;
+		}
+
+		.bday-card img {
+			width: 100%;
+			height: 120px;
+			object-fit: contain;
+			margin-bottom: 10px;
+		}
+
+		.bday-card h4 {
+			font-size: 0.95rem;
+			color: #4a2830;
+			margin-bottom: 5px;
+		}
+
+		.old-price {
+			text-decoration: line-through;
+			color: #a0a0a0;
+			font-size: 0.85rem;
+			margin-right: 5px;
+		}
+
+		.bday-price {
+			color: #b86b7a;
+			font-weight: bold;
+			font-size: 1.1rem;
+		}
+
+		footer {
+			background-color: #3b252b;
+			color: #f7e8ec;
+			padding: 40px 5%;
+			text-align: center;
+		}
+
+		footer h3 {
+			font-size: 1.5rem;
+			margin-bottom: 15px;
+		}
+
+		.social-links {
+			display: flex;
+			justify-content: center;
+			gap: 25px;
+			flex-wrap: wrap;
+			margin-top: 15px;
+			font-weight: 300;
+			font-size: 0.95rem;
+		}
+
+		.social-item a {
+			color: #f7e8ec;
+			text-decoration: none;
+			transition: color 0.3s ease;
+		}
+
+		.social-item a:hover {
+			color: #f0c2cb;
+			text-decoration: underline;
+		}
+
+		.location-section {
+			padding: 40px 5%;
+			text-align: center;
+		}
+
+		.home-icon-pink {
+			width: 28px;
+			height: 28px;
+			fill: #b86b7a;
+			margin: 15px auto 5px auto;
+			display: block;
+		}
+
+		.map-credits {
+			font-size: 0.95rem;
+			color: #6d5b60;
+			margin-top: 5px;
+		}
+
+		.map-credits a {
+			color: #b86b7a;
+			text-decoration: underline;
+		}
+	</style>
+</head>
+<body>
+
+	<header>
+		<div class="logo">
+			<img src="imagenes/feinpurelogo.jpg" alt="Fein Pure Logo">
+		</div>
+		<nav>
+			<a href="#inicio">Inicio</a>
+			<a href="#nosotros">Nosotros</a>
+			<a href="#catalogo">Productos</a>
+			<a href="#banner-descuento">Descuentos</a>
+			<a href="#ubicacion">Nuestra ubicación</a>
+			<a href="acercade.html">¿Quiénes somos?</a>
+		</nav>    
+		<div class="header-right">
+			<!-- BARRA DE BÚSQUEDA DINÁMICA CON AUTOCOMPLETADO Y MINIATURAS -->
+			<div class="search-bar">
+				<input type="text" id="searchInput" placeholder="Buscar productos..." oninput="filterProducts()" autocomplete="off">
+				<div class="search-results-dropdown" id="searchResultsDropdown"></div>
+			</div>
+			<button class="cart-btn-header" onclick="toggleCart()">
+				<span>Carrito</span>
+				<span class="cart-count" id="cartCount">0</span>
+			</button>
+		</div>
+	</header>
+
+	<section id="inicio" class="hero">
+	
+		<h1>Bienvenidos a Fein Pure</h1>
+		<p>Fein Pure es una tienda en línea especializada en cosméticos y productos de belleza de alta gama.</p>
+		<div class="hero-banner-container">
+			<iframe width="560" height="315" src="https://www.youtube.com/embed/ezUFjanGNo4?si=_F9GjYt9bO5hWnTR" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+		</div>
+	</section>
+
+	<!-- SECCIÓN NOSOTROS -->
+	<section id="nosotros" class="about-section">
+		<h2>Nuestra Historia</h2>
+		<p class="about-quote">"Fein Pure nació de la pasión por resaltar la belleza auténtica, pura y elegante que habita en cada persona."</p>
+		<p class="about-text">
+			Nos creamos con el propósito de reunir en un solo lugar la cosmética más refinada y de la más alta calidad del mundo. Desde nuestros inicios, nos hemos dedicado a seleccionar meticulosamente fórmulas exclusivas, texturas sedosas y aromas inolvidables que no solo cuidan tu piel, sino que celebran tu esencia cada día.
+		</p>
+	</section>
+
+	<h2 id="catalogo" class="section-title">Nuestros Productos</h2>
+	
+	<!-- SECCIÓN DE PRODUCTOS -->
+	<section class="product-grid" id="productGrid">
+
+		<div class="no-results-msg" id="noResultsMsg">
+			<p>No se encontraron productos que coincidan con tu búsqueda. 🌸</p>
+		</div>
+
+		<!-- 1. Miss Dior -->
+		<div class="product-card" data-details="Miss Dior Eau de Parfum celebra las rosas de Grasse y la rosa de Damasco envueltas en un velo de notas frescas y de bergamota. Una creación floral elegante e icónica.">
+			<div class="card-carousel">
+				<button class="carousel-btn prev" onclick="moveSlide(this, -1)">&lsaquo;</button>
+				<img class="carousel-img active" src="https://fuschia.com.py/userfiles/images/productos/600/3348901571449-6.jpg" alt="Miss Dior 1">
+				<img class="carousel-img" src="https://www.dior.com/on/demandware.static/-/Library-Sites-DiorSharedLibrary/default/dw37d16beb/images/beauty/01-FRAGRANCES/2025/MISSDIORESSENCE/PLP/DIOR_MISSDIOR_NEW_ESSENCE_INSTIT_3700x2000.jpg" alt="Miss Dior 2">
+				<img class="carousel-img" src="https://static.sweetcare.com/img/prd/488/v-638975481175757876/dior-026593di-2.webp" alt="Miss Dior 3">
+				<button class="carousel-btn next" onclick="moveSlide(this, 1)">&rsaquo;</button>
+				<span class="carousel-counter">1/3</span>
+			</div>
+			<h3 onclick="openProductModal(this)">Miss Dior</h3>
+			<p>Fragancia floral sofisticada con notas de rosas de Grasse y bergamota.</p>
+			<div class="product-price">$135.00</div>
+			<select class="variant-select">
+				<option value="135.00">50 ml - $135.00</option>
+				<option value="165.00">100 ml - $165.00</option>
+			</select>
+			<button type="button" class="btn-add-cart" onclick="addToCart(this)">
+				<span>Añadir al carrito</span>
+				<div class="cart-icon-wrapper">
+					<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+				</div>
+			</button>
+		</div>
+
+		<!-- 2. Ariana Grande Cloud -->
+		<div class="product-card" data-details="Fragancia icónica y optimista con notas de flores de lavanda, pera jugosa y bergamota, evolucionando hacia un corazón dulce de crema de coco y orquídea de vainilla sobre una base de almizcle y maderas sedosas.">
+			<div class="card-carousel">
+				<button class="carousel-btn prev" onclick="moveSlide(this, -1)">&lsaquo;</button>
+				<img class="carousel-img active" src="https://m.media-amazon.com/images/I/61Q3ckTbVeL._SX522_.jpg" alt="Ariana Grande Cloud 1">
+				<img class="carousel-img" src="https://m.media-amazon.com/images/I/61pZuC580cL._AC_UF350,350_QL80_.jpg" alt="Ariana Grande Cloud 2">
+				<img class="carousel-img" src="https://priveperfumes.com/cdn/shop/files/perfume-ariana-grande-cloud-edp-w-100-ml-9-prive-perfumes_bd53a540.webp?v=1778917959&width=2000" alt="Ariana Grande Cloud 3">
+				<button class="carousel-btn next" onclick="moveSlide(this, 1)">&rsaquo;</button>
+				<span class="carousel-counter">1/3</span>
+			</div>
+			<h3 onclick="openProductModal(this)">Ariana Grande Cloud</h3>
+			<p>Perfume femenino con notas dulces de lavanda, pera y vainilla.</p>
+			<div class="product-price">$48.00</div>
+			<select class="variant-select">
+				<option value="48.00">30 ml - $48.00</option>
+				<option value="65.00">100 ml - $65.00</option>
+			</select>
+			<button type="button" class="btn-add-cart" onclick="addToCart(this)">
+				<span>Añadir al carrito</span>
+				<div class="cart-icon-wrapper">
+					<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+				</div>
+			</button>
+		</div>
+
+		<!-- 3. Bene Tint -->
+		<div class="product-card" data-details="Tinte de labios y mejillas líquido de larga duración que brinda un rubor translúcido, a prueba de besos y roces. Fórmula icónica a base de rosas fácil de difuminar.">
+			<div class="card-carousel">
+				<button class="carousel-btn prev" onclick="moveSlide(this, -1)">&lsaquo;</button>
+				<img class="carousel-img active" src="https://static.sweetcare.com/img/prd/488/v-638902715591238568/benefit-025823ef-6.webp" alt="Bene Tint 1">
+				<img class="carousel-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGy5cZt_dLZFASZqjX8m4joXCygAX7VjiTS-8MmAn1fU5e4oKrteLk3v8&s=10" alt="Bene Tint 2">
+				<img class="carousel-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXxMGVnwe0S-4crWSXpQIjsX2bCA-fP57Hji85BU1BoQ&s" alt="Bene Tint 3">
+				<button class="carousel-btn next" onclick="moveSlide(this, 1)">&rsaquo;</button>
+				<span class="carousel-counter">1/3</span>
+			</div>
+			<h3 onclick="openProductModal(this)">Bene Tint</h3>
+			<p>Tinte líquido para labios y mejillas que proporciona un color natural.</p>
+			<div class="product-price">$24.00</div>
+			<div class="color-shades">
+				<span class="shade-circle" style="background-color: #c8102e;" title="Original Rose Tint"></span>
+				<span class="shade-circle" style="background-color: #e03c31;" title="Fiesta Tint"></span>
+				<span class="shade-circle" style="background-color: #d94f70;" title="Flora Tint"></span>
+				<span class="shade-circle" style="background-color: #e36a75;" title="Play Tint"></span>
+			</div>
+			<select class="variant-select">
+				<option value="24.00">Rose Tint (Rojo Clásico) - $24.00</option>
+				<option value="24.00">Fiesta Tint (Rojo Vibrante) - $24.00</option>
+				<option value="24.00">Flora Tint (Rosa Desierto) - $24.00</option>
+				<option value="24.00">Play Tint (Rosa Melocotón) - $24.00</option>
+			</select>
+			<button type="button" class="btn-add-cart" onclick="addToCart(this)">
+				<span>Añadir al carrito</span>
+				<div class="cart-icon-wrapper">
+					<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+				</div>
+			</button>
+		</div>
+
+		<!-- 4. Dior Addict Lip Glow -->
+		<div class="product-card" data-details="El primer bálsamo labial de Dior formulado con un 97% de ingredientes de origen natural. Reactiva el color natural de los labios con un brillo sutil a medida durante 24 horas de hidratación.">
+			<div class="card-carousel">
+				<button class="carousel-btn prev" onclick="moveSlide(this, -1)">&lsaquo;</button>
+				<img class="carousel-img active" src="https://d1flfk77wl2xk4.cloudfront.net/Assets/49/052/XXL_p0208305249.jpg" alt="Dior Addict Lip Glow 1">
+				<img class="carousel-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCMzxRV39ZvWRKFovxLD_HP1icH4_ami028LyL4MjiDJU392ZrP0ICb50&s=10" alt="Dior Addict Lip Glow 2">
+				<img class="carousel-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-k_lGIhbPxxRasLNVpz1GLwakRT6oibKwdgNW8K2Tzs77dymPFzDl3fnB&s=10" alt="Dior Addict Lip Glow 3">
+				<button class="carousel-btn next" onclick="moveSlide(this, 1)">&rsaquo;</button>
+				<span class="carousel-counter">1/3</span>
+			</div>
+			<h3 onclick="openProductModal(this)">Dior Addict Lip Glow</h3>
+			<p>Bálsamo y aceite labial hidratante que aporta brillo e intensidad.</p>
+			<div class="product-price">$40.00</div>
+			<div class="color-shades">
+				<span class="shade-circle" style="background-color: #d21235;" title="Cherry"></span>
+				<span class="shade-circle" style="background-color: #f7a3b5;" title="Pink"></span>
+				<span class="shade-circle" style="background-color: #a45a60;" title="Rosewood"></span>
+				<span class="shade-circle" style="background-color: #e27d86;" title="Coral"></span>
+			</div>
+			<select class="variant-select">
+				<option value="40.00">015 Cherry (Rojo Cereza) - $40.00</option>
+				<option value="40.00">001 Pink (Rosa Claro) - $40.00</option>
+				<option value="40.00">012 Rosewood (Rosa Palo) - $40.00</option>
+				<option value="40.00">004 Coral (Coral Brillo) - $40.00</option>
+			</select>
+			<button type="button" class="btn-add-cart" onclick="addToCart(this)">
+				<span>Añadir al carrito</span>
+				<div class="cart-icon-wrapper">
+					<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+				</div>
+			</button>
+		</div>
+
+		<!-- 5. Dior Eyeshadow Palette -->
+		<div class="product-card" data-details="Paleta de alta costura para ojos que combina tonos neutros, satinados y mates ultra pigmentados. Su fórmula cremoso-polvo garantiza un maquillaje duradero sin pliegues.">
+			<div class="card-carousel">
+				<button class="carousel-btn prev" onclick="moveSlide(this, -1)">&lsaquo;</button>
+				<img class="carousel-img active" src="https://www.sephora.com/productimages/sku/s2666022-av-08-zoom.jpg?imwidth=315" alt="Dior Eyeshadow Palette 1">
+				<img class="carousel-img" src="https://d1flfk77wl2xk4.cloudfront.net/Assets/04/525/XXL_p0212452504.jpg" alt="Dior Eyeshadow Palette 2">
+				<img class="carousel-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLEQOpQI6iyUydRmt5N6sV21orTZGezD1Y2lgIP_vwt5dSSuQmQ2Gwxbo&s=10" alt="Dior Eyeshadow Palette 3">
+				<button class="carousel-btn next" onclick="moveSlide(this, 1)">&rsaquo;</button>
+				<span class="carousel-counter">1/3</span>
+			</div>
+			<h3 onclick="openProductModal(this)">Dior Eyeshadow Palette</h3>
+			<p>Paleta de sombras con colores de alta pigmentación y acabados elegantes.</p>
+			<div class="product-price">$52.00</div>
+			<div class="color-shades">
+				<span class="shade-circle" style="background-color: #c4a482;" title="Universal Neutrals"></span>
+				<span class="shade-circle" style="background-color: #d8a7b1;" title="Rosewood Neutrals"></span>
+				<span class="shade-circle" style="background-color: #8b5a2b;" title="Warm Neutrals"></span>
+				<span class="shade-circle" style="background-color: #4a3b32;" title="Smokey Essentials"></span>
+			</div>
+			<select class="variant-select">
+				<option value="52.00">001 Universal Neutrals - $52.00</option>
+				<option value="52.00">002 Rosewood Neutrals - $52.00</option>
+				<option value="52.00">003 Warm Neutrals - $52.00</option>
+				<option value="52.00">004 Smokey Essentials - $52.00</option>
+			</select>
+			<button type="button" class="btn-add-cart" onclick="addToCart(this)">
+				<span>Añadir al carrito</span>
+				<div class="cart-icon-wrapper">
+					<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+				</div>
+			</button>
+		</div>
+
+		<!-- 6. Sol de Janeiro Perfumes -->
+		<div class="product-card" data-details="Brumas perfumadas para cuerpo y cabello inspiradas en la energía del verano brasileño. Aromas envolventes con notas de pistacho tostado, caramelo salado y vainilla.">
+			<div class="card-carousel">
+				<button class="carousel-btn prev" onclick="moveSlide(this, -1)">&lsaquo;</button>
+				<img class="carousel-img active" src="https://www.ellistuesday.com/wp-content/uploads/2025/01/Sol-De-Janeiro-Perfume-Mist-reviews-scaled.jpg" alt="Sol de Janeiro Perfumes 1">
+				<img class="carousel-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2JGxz7EyD2sAjgzu0ML-c8F49yRvuaPFmvTKQQTHOCflPyM5pxSwUFW2F&s=10" alt="Sol de Janeiro Perfumes 2">
+				<img class="carousel-img" src="https://acdn-us.mitiendanube.com/stores/004/098/039/products/s2461812-av-09-zoom-a8f05dd96ea0e2f9fa17594429778688-1024-1024.webp" alt="Sol de Janeiro Perfumes 3">
+				<button class="carousel-btn next" onclick="moveSlide(this, 1)">&rsaquo;</button>
+				<span class="carousel-counter">1/3</span>
+			</div>
+			<h3 onclick="openProductModal(this)">Sol de Janeiro Perfumes</h3>
+			<p>Fragancias corporales inspiradas en Brasil con aromas cálidos y dulces.</p>
+			<div class="product-price">$38.00</div>
+			<select class="variant-select">
+				<option value="38.00">No. 62 - Cheirosa (Pistacho) - $38.00</option>
+				<option value="38.00">No. 68 - Cheirosa (Jazmín) - $38.00</option>
+				<option value="38.00">No. 40 - Cheirosa (Ciruela) - $38.00</option>
+				<option value="38.00">No. 71 - Cheirosa (Macadamia) - $38.00</option>
+			</select>
+			<button type="button" class="btn-add-cart" onclick="addToCart(this)">
+				<span>Añadir al carrito</span>
+				<div class="cart-icon-wrapper">
+					<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+				</div>
+			</button>
+		</div>
+
+		<!-- 7. Rare Beauty Blush Luminizer -->
+		<div class="product-card" data-details="Rubor e iluminador híbrido de fórmula ligera y alta pigmentación que aporta un rubor radiante, sedoso y con brillo tridimensional.">
+			<div class="card-carousel">
+				<button class="carousel-btn prev" onclick="moveSlide(this, -1)">&lsaquo;</button>
+				<img class="carousel-img active" src="https://ae-pic-a1.aliexpress-media.com/kf/S517044c4f1684a208964cff30bfb46dcn.jpg" alt="Rare Beauty Blush Luminizer 1">
+				<img class="carousel-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnW-S48ynHyaHzfzw21qsS7Ps2XnxzqdIOTTCaCZt7uOYUn0KA5J-QPPQ&s=10" alt="Rare Beauty Blush Luminizer 2">
+				<img class="carousel-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1BhSxjtxnKDZX37PoBvwqFopWwe-ZV80AWU0ZV1zS0CWvMrUv2FSwxDk&s=10" alt="Rare Beauty Blush Luminizer 3">
+				<button class="carousel-btn next" onclick="moveSlide(this, 1)">&rsaquo;</button>
+				<span class="carousel-counter">1/3</span>
+			</div>
+			<h3 onclick="openProductModal(this)">Rare Beauty Blush Luminizer</h3>
+			<p>Rubor e iluminador híbrido que aporta color vibrante con acabado radiante.</p>
+			<div class="product-price">$25.00</div>
+			<div class="color-shades">
+				<span class="shade-circle" style="background-color: #de6b76;" title="Cheer"></span>
+				<span class="shade-circle" style="background-color: #c94a53;" title="Happy"></span>
+				<span class="shade-circle" style="background-color: #b25868;" title="Hope"></span>
+				<span class="shade-circle" style="background-color: #e38d9c;" title="Joy"></span>
+			</div>
+			<select class="variant-select">
+				<option value="25.00">Cheer (Rosa Luminoso) - $25.00</option>
+				<option value="25.00">Happy (Rosa Radiante) - $25.00</option>
+				<option value="25.00">Hope (Nude Brillante) - $25.00</option>
+				<option value="25.00">Joy (Melocotón Dorado) - $25.00</option>
+			</select>
+			<button type="button" class="btn-add-cart" onclick="addToCart(this)">
+				<span>Añadir al carrito</span>
+				<div class="cart-icon-wrapper">
+					<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+				</div>
+			</button>
+		</div>
+
+		<!-- 8. r.e.m. beauty highlighter -->
+		<div class="product-card" data-details="Iluminador en crema a polvo ultra sedoso que aporta un resplandor multidimensional, celestial y de larga duración sin resaltar la textura de la piel.">
+			<div class="card-carousel">
+				<button class="carousel-btn prev" onclick="moveSlide(this, -1)">&lsaquo;</button>
+				<img class="carousel-img active" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPtpLS__NQgTLLmb9vIth0K9IJNbMuNvMkhHexRlQzMbmM-JVjCcwympV4&s=10" alt="r.e.m. beauty highlighter 1">
+				<img class="carousel-img" src="https://media1.popsugar-assets.com/files/thumbor/Hg8CViRQFIDO1GCEYoszTgJHMJM=/0x0:768x448/fit-in/768x448/top/filters:format_auto():upscale()/2022/04/19/158/n/1922153/0f208fb3625f7489541144.60621650_.jpg" alt="r.e.m. beauty highlighter 2">
+				<img class="carousel-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSo8ipMiEcMC1055XkVMwQCFMl5yHtmjMBMj02YyYZe9hud1z9QQm5bZvP&s=10" alt="r.e.m. beauty highlighter 3">
+				<button class="carousel-btn next" onclick="moveSlide(this, 1)">&rsaquo;</button>
+				<span class="carousel-counter">1/3</span>
+			</div>
+			<h3 onclick="openProductModal(this)">r.e.m. beauty highlighter</h3>
+			<p>Iluminador celestial de textura sedosa y brillo deslumbrante.</p>
+			<div class="product-price">$22.00</div>
+			<div class="color-shades">
+				<span class="shade-circle" style="background-color: #f7e1d7;" title="Miss Mercury"></span>
+				<span class="shade-circle" style="background-color: #fceade;" title="Mama Earth"></span>
+				<span class="shade-circle" style="background-color: #e5c3b2;" title="Miss Neptune"></span>
+				<span class="shade-circle" style="background-color: #d1a896;" title="Foretold"></span>
+			</div>
+			<select class="variant-select">
+				<option value="22.00">Miss Mercury (Champaña Radiante) - $22.00</option>
+				<option value="22.00">Mama Earth (Oro Rosado) - $22.00</option>
+				<option value="22.00">Miss Neptune (Plata Perlada) - $22.00</option>
+				<option value="22.00">Foretold (Bronce Cálido) - $22.00</option>
+			</select>
+			<button type="button" class="btn-add-cart" onclick="addToCart(this)">
+				<span>Añadir al carrito</span>
+				<div class="cart-icon-wrapper">
+					<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+				</div>
+			</button>
+		</div>
+
+		<!-- 9. Fenty Gloss Bomb -->
+		<div class="product-card" data-details="Brillo labial iluminador que ofrece un brillo explosivo para labios irresistibles en tonos universales formulados con manteca de karité nutritiva.">
+			<div class="card-carousel">
+				<button class="carousel-btn prev" onclick="moveSlide(this, -1)">&lsaquo;</button>
+				<img class="carousel-img active" src="https://media.kohlsimg.com/is/image/kohls/7f69ed5cb77ce4bbfeb3e49b0c0655c9502c62ec?wid=400&hei=400&op_sharpen=1" alt="Fenty Gloss Bomb 1">
+				<img class="carousel-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuJLWlslBHY3eiNBAF-ZYZtJwaeTeeHWy23AcEpcXjbQ&s" alt="Fenty Gloss Bomb 2">
+				<img class="carousel-img" src="https://www.spacenk.com/on/demandware.static/-/Library-Sites-spacenk-global/default/dwf357c312/fenty-glossy-bomb-review-space-nk%20(1)%20(1).jpg" alt="Fenty Gloss Bomb 3">
+				<button class="carousel-btn next" onclick="moveSlide(this, 1)">&rsaquo;</button>
+				<span class="carousel-counter">1/3</span>
+			</div>
+			<h3 onclick="openProductModal(this)">Fenty Gloss Bomb</h3>
+			<p>Brillo labial de alto impacto que acondiciona e hidrata los labios.</p>
+			<div class="product-price">$21.00</div>
+			<div class="color-shades">
+				<span class="shade-circle" style="background-color: #c87a6b;" title="Fenty Glow"></span>
+				<span class="shade-circle" style="background-color: #d84360;" title="Fu$$y"></span>
+				<span class="shade-circle" style="background-color: #aa3228;" title="Hot Chocolit"></span>
+				<span class="shade-circle" style="background-color: #f3a8b6;" title="Sweet Mouth"></span>
+			</div>
+			<select class="variant-select">
+				<option value="21.00">Fenty Glow (Nude Rosado) - $21.00</option>
+				<option value="21.00">Fu$$y (Rosa Suave) - $21.00</option>
+				<option value="21.00">Hot Chocolit (Marrón Rico) - $21.00</option>
+				<option value="21.00">Sweet Mouth (Brillo Claro) - $21.00</option>
+			</select>
+			<button type="button" class="btn-add-cart" onclick="addToCart(this)">
+				<span>Añadir al carrito</span>
+				<div class="cart-icon-wrapper">
+					<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+				</div>
+			</button>
+		</div>
+
+		<!-- 10. Rhode Lip Gloss -->
+		<div class="product-card" data-details="Tratamiento de péptidos labiales highly nutritivo que restaura la humedad, dejando los labios visiblemente más carnosos, brillantes y protegidos.">
+			<div class="card-carousel">
+				<button class="carousel-btn prev" onclick="moveSlide(this, -1)">&lsaquo;</button>
+				<img class="carousel-img active" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgXQ46Ats7BClPd6zt_XoPNJYOcFRvrH1kPY7o5UKKMulYp8fNMEJJu93K&s=10" alt="rhode Lip Gloss 1">
+				<img class="carousel-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9I3RubfCzppcZQJHAXQFswfGbha-5Uo3B7qqgYflNTg&s=10" alt="rhode Lip Gloss 2">
+				<img class="carousel-img" src="https://media.vogue.es/photos/650d87002f9aba8164139395/master/w_1600%2Cc_limit/rhode%2520skin%2520peptide%2520lip%2520treatment%2520italia%2520europa.jpg6.jpg" alt="rhode Lip Gloss 3">
+				<button class="carousel-btn next" onclick="moveSlide(this, 1)">&rsaquo;</button>
+				<span class="carousel-counter">1/3</span>
+			</div>
+			<h3 onclick="openProductModal(this)">rhode Lip Gloss</h3>
+			<p>Tratamiento de péptidos restaurador para un acabado brillante y humectado.</p>
+			<div class="product-price">$20.00</div>
+			<div class="color-shades">
+				<span class="shade-circle" style="background-color: #f7e6e8;" title="Unflavored"></span>
+				<span class="shade-circle" style="background-color: #a45a60;" title="Ribbon"></span>
+				<span class="shade-circle" style="background-color: #8b3a4a;" title="Toast"></span>
+				<span class="shade-circle" style="background-color: #612731;" title="Espresso"></span>
+			</div>
+			<select class="variant-select">
+				<option value="20.00">Unflavored (Sin Sabor) - $20.00</option>
+				<option value="20.00">Ribbon (Rosa Transparente) - $20.00</option>
+				<option value="20.00">Toast (Taupe Cálido) - $20.00</option>
+				<option value="20.00">Espresso (Marrón Intenso) - $20.00</option>
+			</select>
+			<button type="button" class="btn-add-cart" onclick="addToCart(this)">
+				<span>Añadir al carrito</span>
+				<div class="cart-icon-wrapper">
+					<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+				</div>
+			</button>
+		</div>
+
+		<!-- 11. Haus Labs Foundation -->
+		<div class="product-card" data-details="Base de maquillaje fluida de cobertura media modulable con árnica fermentada que reduce rojeces y calma la piel mientras unifica con acabado natural.">
+			<div class="card-carousel">
+				<button class="carousel-btn prev" onclick="moveSlide(this, -1)">&lsaquo;</button>
+				<img class="carousel-img active" src="https://s.abcnews.com/images/GMA/hauslabsfoundtion1_1663776657252_hpMain_1x1_608.jpg" alt="Haus Labs Foundation 1">
+				<img class="carousel-img" src="https://m.media-amazon.com/images/I/51D8x2yjp7L._AC_UF1000,1000_QL80_.jpg" alt="Haus Labs Foundation 2">
+				<img class="carousel-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaT_CKRh8cAy2FKWy2_dsjukat-QDobb6LAJUx89nhv4CrnGOZYUeLBGY&s=10" alt="Haus Labs Foundation 3">
+				<button class="carousel-btn next" onclick="moveSlide(this, 1)">&rsaquo;</button>
+				<span class="carousel-counter">1/3</span>
+			</div>
+			<h3 onclick="openProductModal(this)">Haus Labs Foundation</h3>
+			<p>Base suero nutritiva e hidratante de acabado natural radiante.</p>
+			<div class="product-price">$45.00</div>
+			<div class="color-shades">
+				<span class="shade-circle" style="background-color: #f7e2d3;" title="100 Fair Neutral"></span>
+				<span class="shade-circle" style="background-color: #e2beaa;" title="190 Light Cool"></span>
+				<span class="shade-circle" style="background-color: #c99a7e;" title="300 Medium Warm"></span>
+				<span class="shade-circle" style="background-color: #83563c;" title="420 Deep Neutral"></span>
+			</div>
+			<select class="variant-select">
+				<option value="45.00">100 Fair Neutral - $45.00</option>
+				<option value="45.00">190 Light Cool - $45.00</option>
+				<option value="45.00">300 Medium Warm - $45.00</option>
+				<option value="45.00">420 Deep Neutral - $45.00</option>
+			</select>
+			<button type="button" class="btn-add-cart" onclick="addToCart(this)">
+				<span>Añadir al carrito</span>
+				<div class="cart-icon-wrapper">
+					<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+				</div>
+			</button>
+		</div>
+
+		<!-- 12. Patrick Ta Moisture Tint -->
+		<div class="product-card" data-details="Tinta hidratante ligera para el rostro que unifica el tono, aporta luminosidad fresca y proporciona hidratación duradera durante todo el día.">
+			<div class="card-carousel">
+				<button class="carousel-btn prev" onclick="moveSlide(this, -1)">&lsaquo;</button>
+				<img class="carousel-img active" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnL8PWxVkTJbaLQdr72mXBDghilFttOya8AEiKZOPQuiKJ2Q69UT7hyug&s=10" alt="Patrick Ta Moisture Tint 1">
+				<img class="carousel-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBR2nLLmJJFVohoQg2LDcbz6FRVphJ9lK5Co6j-w3F15RO-29yG5NaVQZP&s=10" alt="Patrick Ta Moisture Tint 2">
+				<img class="carousel-img" src="https://www.sephora.com/productimages/sku/s2925667-av-6202511201728147460800-zoom.jpg?imwidth=315" alt="Patrick Ta Moisture Tint 3">
+				<button class="carousel-btn next" onclick="moveSlide(this, 1)">&rsaquo;</button>
+				<span class="carousel-counter">1/3</span>
+			</div>
+			<h3 onclick="openProductModal(this)">Patrick Ta Moisture Tint</h3>
+			<p>Tinta hidratante ultra ligera para un acabado de piel saludable y radiante.</p>
+			<div class="product-price">$38.00</div>
+			<div class="color-shades">
+				<span class="shade-circle" style="background-color: #fce1d4;" title="Fair 1"></span>
+				<span class="shade-circle" style="background-color: #e5b399;" title="Light 2"></span>
+				<span class="shade-circle" style="background-color: #c48e71;" title="Medium 1"></span>
+				<span class="shade-circle" style="background-color: #8c5d43;" title="Tan 2"></span>
+			</div>
+			<select class="variant-select">
+				<option value="38.00">Fair 1 (Tono Claro Neutro) - $38.00</option>
+				<option value="38.00">Light 2 (Tono Claro Cálido) - $38.00</option>
+				<option value="38.00">Medium 1 (Tono Medio Dorado) - $38.00</option>
+				<option value="38.00">Tan 2 (Tono Bronceado Warm) - $38.00</option>
+			</select>
+			<button type="button" class="btn-add-cart" onclick="addToCart(this)">
+				<span>Añadir al carrito</span>
+				<div class="cart-icon-wrapper">
+					<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+				</div>
+			</button>
+		</div>
+
+		<!-- 13. Gisou Lip Oil -->
+		<div class="product-card" data-details="Aceite labial ultra-nutritivo e hidratante formulado con miel del jardín de abejas Mirsalehi y aceites botánicos para labios súper suaves y con un brillo deslumbrante.">
+			<div class="card-carousel">
+				<button class="carousel-btn prev" onclick="moveSlide(this, -1)">&lsaquo;</button>
+				<img class="carousel-img active" src="https://hrd-live.cdn.scayle.cloud/images/ac662b41df714bab2013c4f4d251b793.jpg?quality=75" alt="Gisou Lip Oil 1">
+				<img class="carousel-img" src="https://kikibeautycs.com/cdn/shop/files/4._Watermelon_Suga.webp?v=1742684109&width=1920" alt="Gisou Lip Oil 2">
+				<img class="carousel-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRszgc9RTh7bGE7wcAJGz-ArggCuTEQB02-O04ImNQwHw17MgKih8oc7RQ&s=10" alt="Gisou Lip Oil 3">
+				<button class="carousel-btn next" onclick="moveSlide(this, 1)">&rsaquo;</button>
+				<span class="carousel-counter">1/3</span>
+			</div>
+			<h3 onclick="openProductModal(this)">Gisou Lip Oil</h3>
+			<p>Aceite labial infusionado con miel para una hidratación profunda y brillo cristalino.</p>
+			<div class="product-price">$28.00</div>
+			<div class="color-shades">
+				<span class="shade-circle" style="background-color: #f7be85;" title="Honey Glow"></span>
+				<span class="shade-circle" style="background-color: #f47b93;" title="Watermelon Sugar"></span>
+				<span class="shade-circle" style="background-color: #d15668;" title="Strawberry Glow"></span>
+				<span class="shade-circle" style="background-color: #fce4e8;" title="Coconut Frost"></span>
+			</div>
+			<select class="variant-select">
+				<option value="28.00">Honey Glow (Original Miel) - $28.00</option>
+				<option value="28.00">Watermelon Sugar (Sandía Brillante) - $28.00</option>
+				<option value="28.00">Strawberry Glow (Fresa Jugosa) - $28.00</option>
+				<option value="28.00">Coconut Frost (Coco Suave) - $28.00</option>
+			</select>
+			<button type="button" class="btn-add-cart" onclick="addToCart(this)">
+				<span>Añadir al carrito</span>
+				<div class="cart-icon-wrapper">
+					<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+				</div>
+			</button>
+		</div>
+
+		<!-- 14. YSL Lip Gloss -->
+		<div class="product-card" data-details="Brillo y bálsamo labial de lujo que brinda un brillo intenso de espejo, hidratación reconfortante durante todo el día y un toque de color sofisticado.">
+			<div class="card-carousel">
+				<button class="carousel-btn prev" onclick="moveSlide(this, -1)">&lsaquo;</button>
+				<img class="carousel-img active" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt9Ml31oDHTDAn2ZirBfuVayLcTj1B-zoQtPQglI9aApdhJ3hZSwz6uWY4&s=10" alt="YSL Lip Gloss 1">
+				<img class="carousel-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBx63OXOhS29l09AyiwheshPXPItWw3K0BnClHDqa7O-nzalZVtX_56Om3&s=10" alt="YSL Lip Gloss 2">
+				<img class="carousel-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcWLrAh4yxt5XmlzRDzFJxxhVVI7UPA3RJ6d8ehx_mE6_56h2HOLEtoqo&s=10" alt="YSL Lip Gloss 3">
+				<button class="carousel-btn next" onclick="moveSlide(this, 1)">&rsaquo;</button>
+				<span class="carousel-counter">1/3</span>
+			</div>
+			<h3 onclick="openProductModal(this)">YSL Lip Gloss</h3>
+			<p>Gloss de alta costura con brillo óptico deslumbrante y máxima hidratación.</p>
+			<div class="product-price">$40.00</div>
+			<div class="color-shades">
+				<span class="shade-circle" style="background-color: #b84351;" title="Rouge Tuxedo"></span>
+				<span class="shade-circle" style="background-color: #d17885;" title="Rose Nude"></span>
+				<span class="shade-circle" style="background-color: #a34e36;" title="Cacao Bounce"></span>
+				<span class="shade-circle" style="background-color: #f28d9f;" title="Pink Delight"></span>
+			</div>
+			<select class="variant-select">
+				<option value="40.00">Rouge Tuxedo (Rojo Pasión) - $40.00</option>
+				<option value="40.00">Rose Nude (Rosa Elegante) - $40.00</option>
+				<option value="40.00">Cacao Bounce (Marrón Cálido) - $40.00</option>
+				<option value="40.00">Pink Delight (Rosa Claro) - $40.00</option>
+			</select>
+			<button type="button" class="btn-add-cart" onclick="addToCart(this)">
+				<span>Añadir al carrito</span>
+				<div class="cart-icon-wrapper">
+					<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+				</div>
+			</button>
+		</div>
+
+		<!-- 15. Amuse Korea Lip Tint -->
+		<div class="product-card" data-details="Tinte labial acuoso con efecto 'Dewy' (jugoso/brillante) que tiñe los labios de manera duradera con colores frescos y fórmula vegana ligera.">
+			<div class="card-carousel">
+				<button class="carousel-btn prev" onclick="moveSlide(this, -1)">&lsaquo;</button>
+				<img class="carousel-img active" src="https://i.pinimg.com/736x/01/9d/cc/019dcc2cc01d87eda3ca4621c1121783.jpg" alt="Amuse Korea 1">
+				<img class="carousel-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSX3bkWtlYPIo8u9fFN9S-2gmaABombtqvCuHlnRx1eXtBnf7Jpdxkwrgo&s=10" alt="Amuse Korea 2">
+				<img class="carousel-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2F9666SQR8ykNrHbMNeZkctex5OguBl3PiuITeyfVcqpywQ7owod0nwRZ&s=10" alt="Amuse Korea 3">
+				<button class="carousel-btn next" onclick="moveSlide(this, 1)">&rsaquo;</button>
+				<span class="carousel-counter">1/3</span>
+			</div>
+			<h3 onclick="openProductModal(this)">Amuse Korea Lip Tint</h3>
+			<p>Tinte de labios acuoso y translúcido de estética K-Beauty para un acabado 'glass skin'.</p>
+			<div class="product-price">$20.00</div>
+			<div class="color-shades">
+				<span class="shade-circle" style="background-color: #e06c75;" title="Boksoonga Peach"></span>
+				<span class="shade-circle" style="background-color: #d1495b;" title="Dew Fig"></span>
+				<span class="shade-circle" style="background-color: #f28b82;" title="Jelly Chaai"></span>
+				<span class="shade-circle" style="background-color: #aa3843;" title="Rose Water"></span>
+			</div>
+			<select class="variant-select">
+				<option value="20.00">01 Boksoonga (Melocotón Jugoso) - $20.00</option>
+				<option value="20.00">02 Dew Fig (Higo Radiante) - $20.00</option>
+				<option value="20.00">03 Jelly Chaai (Té Chai Rosado) - $20.00</option>
+				<option value="20.00">04 Rose Water (Rojo Rosa) - $20.00</option>
+			</select>
+			<button type="button" class="btn-add-cart" onclick="addToCart(this)">
+				<span>Añadir al carrito</span>
+				<div class="cart-icon-wrapper">
+					<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+				</div>
+			</button>
+		</div>
+
+		<!-- 16. Centella SKIN1004 Madagascar -->
+		<div class="product-card" data-details="Ampolla y tratamiento hidratante con extracto puro de Centella Asiática de Madagascar. Calma profundamente la piel sensible, repara la barrera cutánea y regula la grasa.">
+			<div class="card-carousel">
+				<button class="carousel-btn prev" onclick="moveSlide(this, -1)">&lsaquo;</button>
+				<img class="carousel-img active" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlQYCD3LiUbMf1FXIm4wpYNiLy8QzxVUEYFPhOQJzzWA&s" alt="SKIN1004 Centella 1">
+				<img class="carousel-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpALCOqbocKuQaPju4TE_nXxeKQKhgfXqZcBhzuE6XeA-EFTNOcfi_02gc&s=10" alt="SKIN1004 Centella 2">
+				<img class="carousel-img" src="https://kbeautyworld.com/cdn/shop/files/Skin1004-7-Step-Madagascar-Centella-Soothing-Skin-Care-Set_-K-Beauty-Worldjpg.webp?v=1739811294&width=2048" alt="SKIN1004 Centella 3">
+				<button class="carousel-btn next" onclick="moveSlide(this, 1)">&rsaquo;</button>
+				<span class="carousel-counter">1/3</span>
+			</div>
+			<h3 onclick="openProductModal(this)">Centella SKIN1004 Madagascar</h3>
+			<p>Sérum calmante e hidratante con Centella Asiática pura para pieles sensibles.</p>
+			<div class="product-price">$22.00</div>
+			<select class="variant-select">
+				<option value="22.00">Ampoule 55ml - $22.00</option>
+				<option value="28.00">Ampoule 100ml - $28.00</option>
+				<option value="24.00">Soothing Cream 75ml - $24.00</option>
+			</select>
+			<button type="button" class="btn-add-cart" onclick="addToCart(this)">
+				<span>Añadir al carrito</span>
+				<div class="cart-icon-wrapper">
+					<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+				</div>
+			</button>
+		</div>
+
+		<!-- 17. Carolina Herrera Good Girl -->
+		<div class="product-card" data-details="Fragancia oriental y audaz presentada en su icónico frasco con forma de tacón de aguja. Combina notas de nardo, jazmín, haba tonka y cacao para una sensualidad sofisticada.">
+			<div class="card-carousel">
+				<button class="carousel-btn prev" onclick="moveSlide(this, -1)">&lsaquo;</button>
+				<img class="carousel-img active" src="https://siman.vtexassets.com/arquivos/ids/4854186/103277892-2A.jpg?v=638338637469600000" alt="Good Girl 1">
+				<img class="carousel-img" src="https://siman.vtexassets.com/arquivos/ids/3072646-800-auto?v=637922181196200000&width=800&height=auto&aspect=true" alt="Good Girl 2">
+				<img class="carousel-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTR641pB5mOBid33zBhpx1MWR17wqH7giGcemDy_QoETmycB9m2Y1GSobI&s=10" alt="Good Girl 3">
+				<button class="carousel-btn next" onclick="moveSlide(this, 1)">&rsaquo;</button>
+				<span class="carousel-counter">1/3</span>
+			</div>
+			<h3 onclick="openProductModal(this)">Carolina Herrera Good Girl</h3>
+			<p>Perfume icónico con frasco en forma de tacón con notas florales y de cacao.</p>
+			<div class="product-price">$120.00</div>
+			<select class="variant-select">
+				<option value="120.00">Good Girl EDP 50ml - $120.00</option>
+				<option value="145.00">Good Girl EDP 80ml - $145.00</option>
+				<option value="125.00">Very Good Girl EDP 50ml - $125.00</option>
+				<option value="130.00">Good Girl Blush 50ml - $130.00</option>
+			</select>
+			<button type="button" class="btn-add-cart" onclick="addToCart(this)">
+				<span>Añadir al carrito</span>
+				<div class="cart-icon-wrapper">
+					<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+				</div>
+			</button>
+		</div>
+
+		<!-- 18. Sephora Favorites 2026 -->
+		<div class="product-card" data-details="Colección especial que reúne los productos más buscados y virales del año en tamaños de viaje y lujo. Perfecta para probar marcas prémium.">
+			<div class="card-carousel">
+				<button class="carousel-btn prev" onclick="moveSlide(this, -1)">&lsaquo;</button>
+				<img class="carousel-img active" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQrhwAJNV__rzNjVrBYksih-IRFrYGGeF6DxMGzPgjaxbtQD9a40IBiKk&s=10" alt="Sephora Favorites 1">
+				<img class="carousel-img" src="https://cdnx.jumpseller.com/lovely-beauty/image/59456815/resize/480/480?1737674058" alt="Sephora Favorites 2">
+				<img class="carousel-img" src="https://thepowderroom.pk/cdn/shop/files/sfav-tpr1.webp?v=1728569610" alt="Sephora Favorites 3">
+				<button class="carousel-btn next" onclick="moveSlide(this, 1)">&rsaquo;</button>
+				<span class="carousel-counter">1/3</span>
+			</div>
+			<h3 onclick="openProductModal(this)">Sephora Favorites 2026</h3>
+			<p>Kits exclusivos multimarca en edición limitada 2026 con los productos más virales del año.</p>
+			<div class="product-price">Desde $38.00</div>
+			<select class="variant-select">
+				<option value="48.00">Glowy Skin Essentials Kit 2026 - $48.00</option>
+				<option value="42.00">Clean Beauty Bestsellers 2026 - $42.00</option>
+				<option value="45.00">Ultimate Lip Oil Set 2026 - $45.00</option>
+				<option value="50.00">Summer Glow Must-Haves 2026 - $50.00</option>
+			</select>
+			<button type="button" class="btn-add-cart" onclick="addToCart(this)">
+				<span>Añadir al carrito</span>
+				<div class="cart-icon-wrapper">
+					<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+				</div>
+			</button>
+		</div>
+
+		<!-- 19. Kiko Milano Gloss -->
+		<div class="product-card" data-details="Brillo labial 3D de textura suave y no pegajosa que aporta volumen visual inmediato y un acabado ultrabrillante de larga duración.">
+			<div class="card-carousel">
+				<button class="carousel-btn prev" onclick="moveSlide(this, -1)">&lsaquo;</button>
+				<img class="carousel-img active" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIdiC_Kroi0Ycc_qzzW47J4fx6yveqNS_9z1xqFZ5XM48SYbwKx_TNTsu5&s=10" alt="Kiko Milano Gloss 1">
+				<img class="carousel-img" src="https://i0.wp.com/glambeautyctg.com.co/wp-content/uploads/2025/07/Captura-de-pantalla-2025-07-16-174002.png?fit=636%2C497&ssl=1" alt="Kiko Milano Gloss 2">
+				<img class="carousel-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdTU_l-jD98MTgGRwlo8jadbsx8XUvFBrmZhfbnpHMxMd4ZMy1P-upAcU&s=10" alt="Kiko Milano Gloss 3">
+				<button class="carousel-btn next" onclick="moveSlide(this, 1)">&rsaquo;</button>
+				<span class="carousel-counter">1/3</span>
+			</div>
+			<h3 onclick="openProductModal(this)">Kiko Milano Gloss</h3>
+			<p>Brillo labial 3D Hydra Gloss para un efecto de volumen y brillo espejo irresistible.</p>
+			<div class="product-price">$16.00</div>
+			<div class="color-shades">
+				<span class="shade-circle" style="background-color: #f7a3b5;" title="01 Clear Sparkling"></span>
+				<span class="shade-circle" style="background-color: #d17885;" title="02 Natural Rose"></span>
+				<span class="shade-circle" style="background-color: #c84351;" title="17 Pearly Mauve"></span>
+				<span class="shade-circle" style="background-color: #a34e36;" title="20 Brun Rose"></span>
+			</div>
+			<select class="variant-select">
+				<option value="16.00">01 Clear Sparkling (Brillante Transparente) - $16.00</option>
+				<option value="16.00">02 Natural Rose (Rosa Natural) - $16.00</option>
+				<option value="16.00">17 Pearly Mauve (Malva Perlado) - $16.00</option>
+				<option value="16.00">20 Brun Rose (Marrón Rosado) - $16.00</option>
+			</select>
+			<button type="button" class="btn-add-cart" onclick="addToCart(this)">
+				<span>Añadir al carrito</span>
+				<div class="cart-icon-wrapper">
+					<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+				</div>
+			</button>
+		</div>
+
+		<!-- 20. Chanel Mademoiselle / Chance -->
+		<div class="product-card" data-details="Brumas perfumadas para el cabello y perfumes emblemáticos de la casa Chanel. Dejan un estela delicada, fresca y sumamente elegante durante todo el día.">
+			<div class="card-carousel">
+				<button class="carousel-btn prev" onclick="moveSlide(this, -1)">&lsaquo;</button>
+				<img class="carousel-img active" src="https://www.chanel.com/puls-img/1756371896229-cet-eauparfum-hairmist-mobile-375x400px-x4-1_1600x1500.jpg" alt="Chanel Mademoiselle 1">
+				<img class="carousel-img" src="https://www.chanel.com/puls-img/1740951485991-ces2png_1106x786.png" alt="Chanel Mademoiselle 2">
+				<img class="carousel-img" src="https://www.chanel.com/puls-img/1756988495148-chance-eauparfum-hairmist-mobile-375x400px-x4_1600x1500.jpg" alt="Chanel Mademoiselle 3">
+				<button class="carousel-btn next" onclick="moveSlide(this, 1)">&rsaquo;</button>
+				<span class="carousel-counter">1/3</span>
+			</div>
+			<h3 onclick="openProductModal(this)">Chanel Mademoiselle & Chance</h3>
+			<p>Brumas capilares y fragancias de lujo con notas florales frescas y vibrantes.</p>
+			<div class="product-price">$135.00</div>
+			<div class="color-shades">
+				<span class="shade-circle" style="background-color: #fce4e8;" title="Coco Mademoiselle (Rosa Suave)"></span>
+				<span class="shade-circle" style="background-color: #d8f3dc;" title="Chance Eau Fraîche (Verde Menta)"></span>
+				<span class="shade-circle" style="background-color: #fde2e4;" title="Chance Eau Tendre (Rosa Claro)"></span>
+				<span class="shade-circle" style="background-color: #fff3b0;" title="Chance Eau Vive (Melocotón)"></span>
+			</div>
+			<select class="variant-select">
+				<option value="135.00">Coco Mademoiselle Hair Mist 35ml - $135.00</option>
+				<option value="135.00">Chance Eau Tendre Hair Mist 35ml - $135.00</option>
+				<option value="135.00">Chance Eau Fraîche Hair Mist 35ml - $135.00</option>
+				<option value="165.00">Coco Mademoiselle EDP 50ml - $165.00</option>
+			</select>
+			<button type="button" class="btn-add-cart" onclick="addToCart(this)">
+				<span>Añadir al carrito</span>
+				<div class="cart-icon-wrapper">
+					<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+				</div>
+			</button>
+		</div>
+
+	</section>
+
+	<!-- BANNER PROMOCIONAL SECUNDARIO -->
+	<section id="banner-descuento" class="promo-banner">
+		<div class="promo-banner-card">
+			<img src="imagenes/mahe porcent.jpg" alt="mahe porcent" class="promo-banner-img">
+			<div class="promo-banner-content">
+				<h2>50% de Descuento</h2>
+				<button type="button" class="promo-btn" onclick="openBdayModal()">Ver más</button>
+			</div>
+		</div>
+	</section>
+
+	<!--Sección Mapas-->
+	<section id="ubicacion" class="container-fluid location-section">
+		<h3 class="section-title">Nuestra ubicación</h3>
+		<div class="row">
+			<div class="col-sm-12">
+				<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d82481.05300294867!2d-80.22539344999998!3d30.782414!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d9b0a20ec8c111%3A0xff96f271ddad4f65!2sMiami%2C%20Florida%2C%20EE.%20UU.!5e1!3m2!1ses-419!2ssv!4v1787269423481!5m2!1ses-419!2ssv" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+			</div>
+		</div>
+	</section>
+
+	<!-- Seccion Créditos y Retorno -->
+	<section class="container-fluid credits-section">
+		<div class="row text-center">
+			<div class="col-sm-12 credits-container">
+				<!-- Ícono de casita rosada y créditos -->
+				<a href="#inicio">
+					<svg class="home-icon-pink" viewBox="0 0 24 24">
+						<path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+					</svg>
+				</a>
+				<p class="map-credits" style="text-align: center;">Página creada por: <a href="#inicio">www.feinpure.com</a></p>
+			</div>
+		</div>
+	</section>
+
+	<!-- PANEL LATERAL DEL CARRITO -->
+	<aside class="cart-drawer" id="cartDrawer">
+		<div class="cart-header">
+			<h3>Tu Carrito</h3>
+			<button class="close-cart" onclick="toggleCart()">&times;</button>
+		</div>
+		<div class="cart-items" id="cartItemsList">
+			<p style="text-align: center; color: #a05665; margin-top: 20px;">Tu carrito está vacío.</p>
+		</div>
+		<div class="cart-footer">
+			<div class="cart-total">
+				<span>Total:</span>
+				<span id="cartTotalSum">$0.00</span>
+			</div>
+			<button class="checkout-btn" onclick="openPaymentModal()">Finalizar Compra</button>
+		</div>
+	</aside>
+
+	<!-- MODAL DE INFORMACIÓN DE PRODUCTO -->
+	<div class="modal-overlay" id="productModal">
+		<div class="modal-content">
+			<button class="close-modal" onclick="closeProductModal()">&times;</button>
+			<img id="modalImg" src="" alt="">
+			<h3 id="modalTitle"></h3>
+			<p id="modalPrice" class="modal-price-text"></p>
+			<p id="modalDescription" class="modal-desc-text"></p>
+		</div>
+	</div>
+
+	<!-- MODAL DE SELECCIÓN DE MÉTODO DE PAGO CORREGIDO Y COMPACTO -->
+	<div class="modal-overlay" id="paymentModal">
+		<div class="modal-content payment-modal-content">
+			<button class="close-modal" onclick="closePaymentModal()">&times;</button>
+			<h3>Finalizar Compra</h3>
+			<p class="payment-subtitle">Selecciona tu método de pago preferido:</p>
+			
+			<div class="payment-options">
+				<!-- Opción Tarjetas de Crédito / Débito -->
+				<label class="payment-option-card selected" onclick="selectPaymentOption(this)">
+					<div class="payment-card-left">
+						<input type="radio" name="payment_method" value="Tarjeta de Crédito / Débito (Visa / Mastercard)" checked>
+						<span class="payment-text">Tarjeta de Crédito / Débito</span>
+					</div>
+					<svg class="payment-icon-svg" viewBox="0 0 24 24">
+						<path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/>
+					</svg>
+				</label>
+
+				<!-- Opción PayPal -->
+				<label class="payment-option-card" onclick="selectPaymentOption(this)">
+					<div class="payment-card-left">
+						<input type="radio" name="payment_method" value="PayPal">
+						<span class="payment-text">PayPal</span>
+					</div>
+					<svg class="payment-icon-svg" viewBox="0 0 24 24">
+						<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/>
+					</svg>
+				</label>
+
+				<!-- Opción Transferencia Bancaria -->
+				<label class="payment-option-card" onclick="selectPaymentOption(this)">
+					<div class="payment-card-left">
+						<input type="radio" name="payment_method" value="Transferencia Bancaria">
+						<span class="payment-text">Transferencia Bancaria</span>
+					</div>
+					<svg class="payment-icon-svg" viewBox="0 0 24 24">
+						<path d="M4 10h3v7H4zm6.5 0h3v7h-3zM2 19h20v3H2zm15-9h3v7h-3zM12 1L2 6v2h20V6z"/>
+					</svg>
+				</label>
+
+				<!-- Opción Pago contra Entrega -->
+				<label class="payment-option-card" onclick="selectPaymentOption(this)">
+					<div class="payment-card-left">
+						<input type="radio" name="payment_method" value="Pago contra Entrega">
+						<span class="payment-text">Pago contra Entrega</span>
+					</div>
+					<svg class="payment-icon-svg" viewBox="0 0 24 24">
+						<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+					</svg>
+				</label>
+			</div>
+
+			<div class="payment-summary">
+				<span>Monto a pagar:</span>
+				<span id="paymentModalTotal">$0.00</span>
+			</div>
+
+			<button class="btn-process-pay" onclick="processPayment()">Pagar Ahora</button>
+		</div>
+	</div>
+
+	<!-- MODAL ESPECIAL DE CUMPLEAÑOS -->
+	<div class="modal-overlay" id="bdayModal">
+		<div class="modal-content bday-modal-content">
+			<button class="close-modal" onclick="closeBdayModal()">&times;</button>
+			<div class="bday-header">
+				<h2>🎉 ¡Por tu Cumpleaños! 🎉</h2>
+				<p>¡Queremos celebrar contigo! Disfruta de un <strong>50% de descuento</strong> exclusivo en tu selección favorita:</p>
+			</div>
+
+			<div class="bday-grid">
+				<div class="bday-card">
+					<img src="https://hrd-live.cdn.scayle.cloud/images/ac662b41df714bab2013c4f4d251b793.jpg?quality=75" alt="Gisou Lip Oil">
+					<h4>Gisou Lip Oil</h4>
+					<p><span class="old-price">$28.00</span> <span class="bday-price">$14.00</span></p>
+				</div>
+
+				<div class="bday-card">
+					<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt9Ml31oDHTDAn2ZirBfuVayLcTj1B-zoQtPQglI9aApdhJ3hZSwz6uWY4&s=10" alt="YSL Lip Gloss">
+					<h4>YSL Lip Gloss</h4>
+					<p><span class="old-price">$40.00</span> <span class="bday-price">$20.00</span></p>
+				</div>
+
+				<div class="bday-card">
+					<img src="https://i.pinimg.com/736x/01/9d/cc/019dcc2cc01d87eda3ca4621c1121783.jpg" alt="Amuse Korea Lip Tint">
+					<h4>Amuse Korea Lip Tint</h4>
+					<p><span class="old-price">$20.00</span> <span class="bday-price">$10.00</span></p>
+				</div>
+
+				<div class="bday-card">
+					<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIdiC_Kroi0Ycc_qzzW47J4fx6yveqNS_9z1xqFZ5XM48SYbwKx_TNTsu5&s=10" alt="Kiko Milano Gloss">
+					<h4>Kiko Milano Gloss</h4>
+					<p><span class="old-price">$16.00</span> <span class="bday-price">$8.00</span></p>
+				</div>
+
+				<div class="bday-card">
+					<img src="https://siman.vtexassets.com/arquivos/ids/4854186/103277892-2A.jpg?v=638338637469600000" alt="Good Girl EDP">
+					<h4>Good Girl EDP</h4>
+					<p><span class="old-price">$120.00</span> <span class="bday-price">$60.00</span></p>
+				</div>
+
+				<div class="bday-card">
+					<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlQYCD3LiUbMf1FXIm4wpYNiLy8QzxVUEYFPhOQJzzWA&s" alt="SKIN1004 Ampoule">
+					<h4>SKIN1004 Ampoule</h4>
+					<p><span class="old-price">$22.00</span> <span class="bday-price">$11.00</span></p>
+				</div>
+			</div>
+
+			<!-- SECCIÓN APP DE PUNTOS EN CUMPLEAÑOS -->
+			<div class="app-stores-container">
+				<p class="app-stores-title">Acumula puntos dobles por tu cumpleaños descargando la App <strong>Fein Pure</strong>:</p>
+				<div class="app-buttons-group">
+					<!-- App Store -->
+					<a href="https://www.apple.com/app-store/" target="_blank" class="app-badge-btn" rel="noopener noreferrer">
+						<svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.85c.66-.8 1.11-1.92.99-3.04-.96.04-2.12.64-2.8 1.44-.61.71-1.14 1.86-.99 2.96 1.07.08 2.14-.56 2.8-1.36z"/></svg>
+						<div class="app-badge-text">
+							<span>Consíguelo en el</span>
+							<strong>App Store Fein Pure</strong>
+						</div>
+					</a>
+					<!-- Play Store -->
+					<a href="https://play.google.com/store" target="_blank" class="app-badge-btn" rel="noopener noreferrer">
+						<svg viewBox="0 0 24 24"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.5,12.92 20.16,13.19L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/></svg>
+						<div class="app-badge-text">
+							<span>DISPONIBLE EN</span>
+							<strong>Google Play Fein Pure</strong>
+						</div>
+					</a>
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+	<footer>
+		<h3>Contacto</h3>
+		<div class="social-links">
+			<div class="social-item">
+				<a href="https://wa.me/50374545636" target="_blank" rel="noopener noreferrer">WhatsApp: 7454-5636</a>
+			</div>
+			<div class="social-item">
+				<a href="https://www.instagram.com/FeinPure" target="_blank" rel="noopener noreferrer">Instagram: @FeinPure</a>
+			</div>
+			<div class="social-item">
+				<a href="https://www.tiktok.com/@FeinPure" target="_blank" rel="noopener noreferrer">TikTok: Fein Pure</a>
+			</div>
+		</div>
+
+		<!-- ENLACES DE DESCARGA DE LA APP DE PUNTOS EN FOOTER -->
+		<div class="app-stores-container">
+			<p class="app-stores-title">Descarga nuestra App de Puntos <strong>Fein Pure</strong>:</p>
+			<div class="app-buttons-group">
+				<a href="https://www.apple.com/app-store/" target="_blank" class="app-badge-btn" rel="noopener noreferrer">
+					<svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.85c.66-.8 1.11-1.92.99-3.04-.96.04-2.12.64-2.8 1.44-.61.71-1.14 1.86-.99 2.96 1.07.08 2.14-.56 2.8-1.36z"/></svg>
+					<div class="app-badge-text">
+						<span>Consíguelo en el</span>
+						<strong>App Store Fein Pure</strong>
+					</div>
+				</a>
+				<a href="https://play.google.com/store" target="_blank" class="app-badge-btn" rel="noopener noreferrer">
+					<svg viewBox="0 0 24 24"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,11.15L6.05,2.66Z"/></svg>
+					<div class="app-badge-text">
+						<span>DISPONIBLE EN</span>
+						<strong>Google Play Fein Pure</strong>
+					</div>
+				</a>
+			</div>
+		</div>
+	</footer>
+
+	<script>
+		let cart = [];
+
+		/* LÓGICA DE BÚSQUEDA DINÁMICA CON MINIATURAS EN VIVO */
+		function filterProducts() {
+			const query = document.getElementById('searchInput').value.toLowerCase().trim();
+			const cards = document.querySelectorAll('.product-grid .product-card');
+			const dropdown = document.getElementById('searchResultsDropdown');
+			const noResultsMsg = document.getElementById('noResultsMsg');
+			let hasVisibleProducts = false;
+
+			dropdown.innerHTML = '';
+
+			if (query.length === 0) {
+				dropdown.classList.remove('active');
+				cards.forEach(card => card.style.display = 'flex');
+				noResultsMsg.style.display = 'none';
+				return;
+			}
+
+			cards.forEach(card => {
+				const title = card.querySelector('h3').innerText.toLowerCase();
+				const description = card.querySelector('p').innerText.toLowerCase();
+				const price = card.querySelector('.product-price').innerText;
+				const details = (card.getAttribute('data-details') || '').toLowerCase();
+				const activeImgSrc = (card.querySelector('.carousel-img.active') || card.querySelector('img')).src;
+
+				if (title.includes(query) || description.includes(query) || details.includes(query)) {
+					card.style.display = 'flex';
+					hasVisibleProducts = true;
+
+					const item = document.createElement('div');
+					item.className = 'search-result-item';
+					item.innerHTML = `
+						<img src="${activeImgSrc}" alt="${title}">
+						<div class="search-result-info">
+							<h5>${card.querySelector('h3').innerText}</h5>
+							<span>${price}</span>
+						</div>
+					`;
+					item.onclick = () => {
+						openProductModal(card.querySelector('h3'));
+						dropdown.classList.remove('active');
+					};
+					dropdown.appendChild(item);
+				} else {
+					card.style.display = 'none';
+				}
+			});
+
+			if (hasVisibleProducts) {
+				dropdown.classList.add('active');
+				noResultsMsg.style.display = 'none';
+			} else {
+				dropdown.innerHTML = '<div class="no-search-results">Sin resultados 🌸</div>';
+				dropdown.classList.add('active');
+				noResultsMsg.style.display = 'block';
+			}
+		}
+
+		document.addEventListener('click', (e) => {
+			const searchBar = document.querySelector('.search-bar');
+			if (!searchBar.contains(e.target)) {
+				document.getElementById('searchResultsDropdown').classList.remove('active');
+			}
+		});
+
+		/* CARRUSEL DE IMÁGENES */
+		function moveSlide(button, direction) {
+			const carousel = button.closest('.card-carousel');
+			const images = carousel.querySelectorAll('.carousel-img');
+			const counter = carousel.querySelector('.carousel-counter');
+			
+			let activeIndex = Array.from(images).findIndex(img => img.classList.contains('active'));
+			images[activeIndex].classList.remove('active');
+
+			activeIndex = (activeIndex + direction + images.length) % images.length;
+			
+			images[activeIndex].classList.add('active');
+			counter.innerText = `${activeIndex + 1}/${images.length}`;
+		}
+
+		document.addEventListener('DOMContentLoaded', () => {
+			const carousels = document.querySelectorAll('.card-carousel');
+
+			carousels.forEach(carousel => {
+				let startX = 0;
+				let isDragging = false;
+
+				carousel.addEventListener('click', (e) => {
+					if (e.target.classList.contains('carousel-img') && !isDragging) {
+						openProductModal(e.target);
+					}
+				});
+
+				carousel.addEventListener('touchstart', (e) => {
+					startX = e.touches[0].clientX;
+					isDragging = false;
+				}, { passive: true });
+
+				carousel.addEventListener('touchend', (e) => {
+					const endX = e.changedTouches[0].clientX;
+					const diffX = startX - endX;
+
+					if (Math.abs(diffX) > 40) {
+						isDragging = true;
+						if (diffX > 0) {
+							moveSlide(carousel.querySelector('.next'), 1);
+						} else {
+							moveSlide(carousel.querySelector('.prev'), -1);
+						}
+					}
+				}, { passive: true });
+
+				carousel.addEventListener('mousedown', (e) => {
+					startX = e.clientX;
+					isDragging = false;
+				});
+
+				carousel.addEventListener('mouseup', (e) => {
+					const endX = e.clientX;
+					const diffX = startX - endX;
+
+					if (Math.abs(diffX) > 40) {
+						isDragging = true;
+						if (diffX > 0) {
+							moveSlide(carousel.querySelector('.next'), 1);
+						} else {
+							moveSlide(carousel.querySelector('.prev'), -1);
+						}
+					}
+				});
+			});
+		});
+
+		function toggleCart() {
+			document.getElementById('cartDrawer').classList.toggle('open');
+		}
+
+		function addToCart(buttonElement) {
+			const card = buttonElement.closest('.product-card');
+			const title = card.querySelector('h3').innerText;
+			const select = card.querySelector('.variant-select');
+			
+			let selectedVariantText = title;
+			let price = parseFloat(card.querySelector('.product-price').innerText.replace('$', '').replace('Desde ', ''));
+
+			if (select && select.options.length > 0) {
+				const selectedOption = select.options[select.selectedIndex];
+				selectedVariantText = `${title} (${selectedOption.text.split(' - ')[0]})`;
+				price = parseFloat(selectedOption.value);
+			}
+
+			const existingItem = cart.find(item => item.name === selectedVariantText);
+
+			if (existingItem) {
+				existingItem.quantity += 1;
+			} else {
+				cart.push({
+					name: selectedVariantText,
+					price: price,
+					quantity: 1
+				});
+			}
+
+			updateCartUI();
+			document.getElementById('cartDrawer').classList.add('open');
+		}
+
+		function removeFromCart(index) {
+			cart.splice(index, 1);
+			updateCartUI();
+		}
+
+		function updateCartUI() {
+			const cartList = document.getElementById('cartItemsList');
+			const cartCount = document.getElementById('cartCount');
+			const cartTotalSum = document.getElementById('cartTotalSum');
+
+			cartList.innerHTML = '';
+
+			let totalCount = 0;
+			let totalPrice = 0;
+
+			if (cart.length === 0) {
+				cartList.innerHTML = '<p style="text-align: center; color: #a05665; margin-top: 20px;">Tu carrito está vacío.</p>';
+			} else {
+				cart.forEach((item, index) => {
+					totalCount += item.quantity;
+					totalPrice += item.price * item.quantity;
+
+					const itemDiv = document.createElement('div');
+					itemDiv.className = 'cart-item';
+					itemDiv.innerHTML = `
+						<div class="cart-item-info">
+							<h4>${item.name}</h4>
+							<p>${item.quantity} x $${item.price.toFixed(2)}</p>
+						</div>
+						<button class="remove-btn" onclick="removeFromCart(${index})">Eliminar</button>
+					`;
+					cartList.appendChild(itemDiv);
+				});
+			}
+
+			cartCount.innerText = totalCount;
+			cartTotalSum.innerText = `$${totalPrice.toFixed(2)}`;
+		}
+
+		function openProductModal(element) {
+			const card = element.closest('.product-card');
+			const activeImg = card.querySelector('.carousel-img.active') || card.querySelector('img');
+			const title = card.querySelector('h3').innerText;
+			const price = card.querySelector('.product-price').innerText;
+			const details = card.getAttribute('data-details') || card.querySelector('p').innerText;
+
+			document.getElementById('modalImg').src = activeImg.src;
+			document.getElementById('modalTitle').innerText = title;
+			document.getElementById('modalPrice').innerText = price;
+			document.getElementById('modalDescription').innerText = details;
+
+			document.getElementById('productModal').classList.add('active');
+		}
+
+		function closeProductModal() {
+			document.getElementById('productModal').classList.remove('active');
+		}
+
+		/* FUNCIONALIDAD DEL MODAL DE MÉTODOS DE PAGO */
+		function openPaymentModal() {
+			if (cart.length === 0) {
+				alert("Tu carrito está vacío.");
+				return;
+			}
+			const total = document.getElementById('cartTotalSum').innerText;
+			document.getElementById('paymentModalTotal').innerText = total;
+			document.getElementById('paymentModal').classList.add('active');
+		}
+
+		function closePaymentModal() {
+			document.getElementById('paymentModal').classList.remove('active');
+		}
+
+		function selectPaymentOption(cardElement) {
+			document.querySelectorAll('.payment-option-card').forEach(card => {
+				card.classList.remove('selected');
+				card.querySelector('input[type="radio"]').checked = false;
+			});
+			cardElement.classList.add('selected');
+			cardElement.querySelector('input[type="radio"]').checked = true;
+		}
+
+		function processPayment() {
+			const selectedMethod = document.querySelector('input[name="payment_method"]:checked').value;
+			alert(`¡Procesando pago de ${document.getElementById('paymentModalTotal').innerText} mediante ${selectedMethod}! Gracias por tu compra en Fein Pure.`);
+			cart = [];
+			updateCartUI();
+			closePaymentModal();
+			toggleCart();
+		}
+
+		/* MODAL CUMPLEAÑOS */
+		function openBdayModal() {
+			document.getElementById('bdayModal').classList.add('active');
+		}
+
+		function closeBdayModal() {
+			document.getElementById('bdayModal').classList.remove('active');
+		}
+	</script>
+
+</body>
+</html>
